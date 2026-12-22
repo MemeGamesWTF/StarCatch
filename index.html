@@ -27,6 +27,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .btn.solid{background:#fff;color:#000}
 /* menu */
 #menu .top{position:absolute;top:calc(22px + var(--st));left:24px;right:24px;display:flex;justify-content:space-between}
+#menu .fsb .fn{display:none}#menu .fsb.isfs .fn{display:inline}#menu .fsb.isfs .fx{display:none}
 #menu .logo{font-weight:700;font-size:15px;letter-spacing:.42em}
 #menu .head{position:absolute;top:13%;left:24px;right:24px}
 #menu h1{font-weight:700;font-size:40px;line-height:1;letter-spacing:.03em;margin-top:10px}
@@ -176,7 +177,7 @@ html.short #end .tot b{font-size:32px}
 <canvas id="c"></canvas>
 
 <div id="menu" class="ov">
- <div class="top up"><span class="logo">STARCATCH</span><span><button id="fsBtn" class="up dim fsb" style="background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;pointer-events:auto" hidden>Full screen</button> <button id="setBtn" class="up dim" style="background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;pointer-events:auto">Settings</button></span></div>
+ <div class="top up"><span class="logo">STARCATCH</span><span><button id="fsBtn" class="fsb" aria-label="Full screen" title="Full screen" style="background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;pointer-events:auto;padding:0 12px 0 0;vertical-align:middle" hidden><svg class="fsi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path class="fx" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fn" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button> <button id="setBtn" class="up dim" style="background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;pointer-events:auto">Settings</button></span></div>
  <div class="head">
   <p class="up dim" id="flightNo">Flight 1 · Window open</p>
   <h1>CATCH THE<br>BOOSTER</h1>
@@ -677,7 +678,7 @@ async function makeCard(){try{await document.fonts.ready}catch{}const CW=1080,CH
 let cardBlob=null;
 // Full screen toggle. Not offered where the browser cannot do it (iPhone Safari).
 const fsOK=!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
-const fsSync=()=>document.querySelectorAll('.fsb').forEach(b=>{b.hidden=!fsOK;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+const fsSync=()=>document.querySelectorAll('.fsb').forEach(b=>{b.hidden=!fsOK;const on=!!document.fullscreenElement;b.setAttribute('aria-label',on?'Exit full screen':'Full screen');if(b.classList.contains('btn'))b.textContent=on?'Exit full screen':'Full screen';else b.classList.toggle('isfs',on)});
 function toggleFS(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
 document.addEventListener('fullscreenchange',()=>{fsSync();try{resize()}catch(e){}});
 document.querySelectorAll('.fsb').forEach(b=>b.addEventListener('click',toggleFS));fsSync();
