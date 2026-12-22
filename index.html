@@ -174,7 +174,7 @@ html.short #end .tot b{font-size:32px}
 <canvas id="c"></canvas>
 
 <div id="menu" class="ov">
- <div class="top up"><span class="logo">STARCATCH</span><button id="setBtn" class="up dim" style="background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;pointer-events:auto">Settings</button></div>
+ <div class="top up"><span class="logo">STARCATCH</span><span><button id="fsBtn" class="up dim fsb" style="background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;pointer-events:auto" hidden>Full screen</button> <button id="setBtn" class="up dim" style="background:none;border:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;pointer-events:auto">Settings</button></span></div>
  <div class="head">
   <p class="up dim" id="flightNo">Flight 1 · Window open</p>
   <h1>CATCH THE<br>BOOSTER</h1>
@@ -238,7 +238,7 @@ html.short #end .tot b{font-size:32px}
 <div id="pause" class="ov sheet" hidden style="background:rgba(0,0,0,.88)">
  <div class="top up"><span class="dim">Paused</span></div>
  <h2>FLIGHT<br>PAUSED</h2>
- <div class="body"><button class="btn solid" id="pR">Resume</button><button class="btn" id="pRs">Restart flight</button><button class="btn" id="pSet">Settings</button><button class="btn" id="pQ">Quit to menu</button></div>
+ <div class="body"><button class="btn solid" id="pR">Resume</button><button class="btn" id="pRs">Restart flight</button><button class="btn fsb" id="pFs" hidden>Full screen</button><button class="btn" id="pSet">Settings</button><button class="btn" id="pQ">Quit to menu</button></div>
 </div>
 <div id="set" class="ov sheet" hidden>
  <div class="top up"><span class="dim">Settings</span><button class="link" id="setX" style="margin:0;border:none">Close</button></div>
@@ -672,6 +672,12 @@ async function makeCard(){try{await document.fonts.ready}catch{}const CW=1080,CH
  F(600,24);ctx.fillStyle='rgba(255,255,255,.6)';spaced('CAN YOU CATCH IT?',CW-L,CH-96,4,'right');ctx.fillStyle='#fff';F(700,26);spaced('MEMEGAMES.WTF',CW-L,CH-58,3,'right');
  ctx=sv;return c}
 let cardBlob=null;
+// Full screen toggle. Not offered where the browser cannot do it (iPhone Safari).
+const fsOK=!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
+const fsSync=()=>document.querySelectorAll('.fsb').forEach(b=>{b.hidden=!fsOK;b.textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+function toggleFS(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{fsSync();try{resize()}catch(e){}});
+document.querySelectorAll('.fsb').forEach(b=>b.addEventListener('click',toggleFS));fsSync();
 const SHARE_URL='https://memegames.wtf/game/StarCatch';
 function shareText(){const sc=Math.round(G.score).toLocaleString(),rk=G.rank?` · #${G.rank.rank} ${G.rank.board==='daily'?'today':'all-time'}`:'';
  const h=G.caught?(G.perfect?'🚀 PERFECT CATCH on STARCATCH':'🚀 Caught the booster on STARCATCH'):'💥 Lost the booster on STARCATCH';
