@@ -77,7 +77,7 @@ html.short #end .lines{margin-top:14px}
 html.short #end .lines div{padding:7px 0}
 html.short #end .tot{margin-top:10px}
 html.short #end .tot b{font-size:32px}
-html.short #end .stamp{display:none}
+html.tight #end .stamp{display:none}
 #end .cta{position:absolute;left:24px;right:24px;bottom:calc(36px + var(--sb))}
 [hidden]{display:none!important}
 #pz{position:absolute;top:calc(18px + var(--st));left:14px;width:40px;height:40px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);pointer-events:auto;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;gap:4px}
@@ -268,7 +268,7 @@ addEventListener('resize',resize);resize();
 
 // When embedded, parts of the game can sit under the host page's toolbars or below the fold.
 // Measure what is really visible and push the top and bottom controls inside it.
-let visH=0;const fitShort=()=>document.documentElement.classList.toggle('short',(visH||innerHeight)<660);addEventListener('resize',fitShort);fitShort();
+let visH=0;const fitShort=()=>{const h=visH||innerHeight,c=document.documentElement.classList;c.toggle('short',h<660);c.toggle('tight',h<820)};addEventListener('resize',fitShort);fitShort();
 if('IntersectionObserver' in window&&self!==top){const th=[];for(let i=0;i<=100;i++)th.push(i/100);
  new IntersectionObserver(es=>{const e=es[es.length-1],b=e.boundingClientRect,r=e.intersectionRect;if(!e.isIntersecting||r.height<=0)return;
   const st=document.documentElement.style,vt=Math.max(0,Math.round(r.top-b.top)),vb=Math.max(0,Math.round(b.bottom-r.bottom));
@@ -646,7 +646,7 @@ async function showLB(b){lbBoard=b||lbBoard;$('lb').hidden=false;$('lbA').classL
   L.innerHTML=d.top.length?d.top.map(e=>`<div class="lr${e.me?' me':''}"><span class="rk">${e.rank}</span>${e.avatar?`<img src="${esc(e.avatar)}" alt="">`:`<i>${esc((e.name.replace('@','')[0]||'?').toUpperCase())}</i>`}<span class="nm">${esc(e.name)}${e.guest?'<em>Guest</em>':''}</span><b>${e.score.toLocaleString()}</b></div>`).join(''):'<p class="msg up dim">No flights yet. Be the first.</p>'}
  catch{L.innerHTML='<p class="msg up dim">Could not reach the leaderboard. Try again in a moment.</p>'}}
 async function submitScore(tot,ok){G.rank=null;if(!API.live){$('eRank').textContent='Global leaderboard coming soon';return}$('eRank').textContent='Posting to leaderboard…';
- try{const d=await rpc('submit_starcatch_score',{p_name:S.name,p_dev:S.dev,p_score:tot,p_daily:!!G.daily,p_caught:!!ok,p_perfect:!!(ok&&G.perfect),p_token:G.tok||null});if(d.error)throw 0;
+ try{const d=await rpc('submit_starcatch_score',{p_name:S.name,p_dev:S.dev,p_score:tot,p_daily:!!G.daily,p_caught:!!ok,p_perfect:!!(ok&&G.perfect),p_token:G.tok||null});if(d.error){$('eRank').textContent=d.error==='bad_flight'?'Flights under 30 seconds are not ranked':d.error==='bad_name'?'That pilot name is not allowed · change it in Pilot':d.error==='bad_score'?'Score was not accepted':'Could not reach leaderboard · saved on this phone';return}
   S.uid=d.uid;saveS();G.rank=d;$('eRank').textContent=`Your best: #${d.rank} of ${d.total} · ${d.board==='daily'?'Today':'All-time'}`}
  catch{$('eRank').textContent='Could not reach leaderboard · saved on this phone'}}
 function spaced(t,x,y,sp,align){let w=0;for(const ch of t)w+=ctx.measureText(ch).width+sp;w-=sp;let cx=align==='right'?x-w:x;for(const ch of t){ctx.fillText(ch,cx,y);cx+=ctx.measureText(ch).width+sp}}
