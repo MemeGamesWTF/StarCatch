@@ -367,7 +367,7 @@ function explode(x,y,why){A.boom(1.3,160,2.4);G.flash=.55;G.dead=true;G.why=why;
  vib([60,40,120])}
 
 // ---------- phases ----------
-function launch(daily,train){A.init();A.tone(900,.05,'square',.05);newGame(daily);coach(null);if(train){G.train=true;G.wf=.3;G.tstep=0}G.phase='count';G.cd=3;A.tone(880,.12,'sine',.15);cdShow('3');hint('STAND BY FOR LAUNCH',false);$('menu').hidden=true;$('end').hidden=true;$('end').classList.remove('show');$('hud').hidden=false;$('skipT').hidden=!G.train;$('pause').hidden=true;$('set').hidden=true;if(!G.train)S.flights++;saveS()}
+function launch(daily,train){A.init();A.tone(900,.05,'square',.05);newGame(daily);{const g=G;g.tok=null;if(!train&&API.live)rpc('start_starcatch_flight',{p_dev:S.dev}).then(t=>{g.tok=t}).catch(()=>{})}coach(null);if(train){G.train=true;G.wf=.3;G.tstep=0}G.phase='count';G.cd=3;A.tone(880,.12,'sine',.15);cdShow('3');hint('STAND BY FOR LAUNCH',false);$('menu').hidden=true;$('end').hidden=true;$('end').classList.remove('show');$('hud').hidden=false;$('skipT').hidden=!G.train;$('pause').hidden=true;$('set').hidden=true;if(!G.train)S.flights++;saveS()}
 function stage(){if(G.phase!=='sep'||G.sepDone||G.paused)return;if(G.train){const r0=ringR();if(r0>36||r0<12){pop('TRY AGAIN',r0>36?'Too early. Wait for the circle':'Too late. Tap a little sooner');G.sepT=0;return}}G.sepDone=true;G.cbx=-(50+G.rng()*70);G.cvx=-10+G.rng()*30;hint('BOOSTBACK FLIP',false);A.boom(.7,500,.5);A.tone(1500,.05,'square',.08);shake=7;const r=ringR(),q=clamp(1-Math.abs(r-24)/12,0,1);
  if(r<38&&r>10){G.stg=Math.round(200+600*q);pop(q>.75?'PERFECT STAGING':'HOT STAGING','+'+G.stg)}else pop('LATE STAGING','+0');G.score+=G.stg;vib(30)}
 const ringR=()=>lerp(90,8,clamp(G.sepT/1.5,0,1));
@@ -630,7 +630,7 @@ async function showLB(b){lbBoard=b||lbBoard;$('lb').hidden=false;$('lbA').classL
   L.innerHTML=d.top.length?d.top.map(e=>`<div class="lr${e.me?' me':''}"><span class="rk">${e.rank}</span>${e.avatar?`<img src="${esc(e.avatar)}" alt="">`:`<i>${esc((e.name.replace('@','')[0]||'?').toUpperCase())}</i>`}<span class="nm">${esc(e.name)}${e.guest?'<em>Guest</em>':''}</span><b>${e.score.toLocaleString()}</b></div>`).join(''):'<p class="msg up dim">No flights yet. Be the first.</p>'}
  catch{L.innerHTML='<p class="msg up dim">Could not reach the leaderboard. Try again in a moment.</p>'}}
 async function submitScore(tot,ok){G.rank=null;if(!API.live){$('eRank').textContent='Global leaderboard coming soon';return}$('eRank').textContent='Posting to leaderboard…';
- try{const d=await rpc('submit_starcatch_score',{p_name:S.name,p_dev:S.dev,p_score:tot,p_daily:!!G.daily,p_caught:!!ok,p_perfect:!!(ok&&G.perfect)});if(d.error)throw 0;
+ try{const d=await rpc('submit_starcatch_score',{p_name:S.name,p_dev:S.dev,p_score:tot,p_daily:!!G.daily,p_caught:!!ok,p_perfect:!!(ok&&G.perfect),p_token:G.tok||null});if(d.error)throw 0;
   S.uid=d.uid;saveS();G.rank=d;$('eRank').textContent=`Your best: #${d.rank} of ${d.total} · ${d.board==='daily'?'Today':'All-time'}`}
  catch{$('eRank').textContent='Could not reach leaderboard · saved on this phone'}}
 function spaced(t,x,y,sp,align){let w=0;for(const ch of t)w+=ctx.measureText(ch).width+sp;w-=sp;let cx=align==='right'?x-w:x;for(const ch of t){ctx.fillText(ch,cx,y);cx+=ctx.measureText(ch).width+sp}}
