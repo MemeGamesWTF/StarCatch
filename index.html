@@ -64,20 +64,21 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 /* end */
 #end{background:rgba(0,0,0,.72);opacity:0;transition:opacity .5s}
 #end.show{opacity:1}
-#end .box{position:absolute;left:24px;right:24px;top:calc(var(--st) + 64px)}
+#end .box{position:absolute;left:24px;right:24px;top:calc(var(--st) + 92px)}
 #end h2{font-weight:700;font-size:36px;line-height:1.05;letter-spacing:.03em;margin-top:10px}
 #end .lines{margin-top:30px;border-top:1px solid rgba(255,255,255,.2)}
 #end .lines div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 #end .lines div b{font-weight:400;font-variant-numeric:tabular-nums}
 #end .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
 #end .tot b{font-weight:300;font-size:40px}
-html.short #end .box{top:calc(var(--st) + 28px)}
+html.short #end .box{top:calc(var(--st) + 68px)}
+html.short #end>.stamp{top:calc(var(--st) + 10px);transform:rotate(-4deg) scale(.62)}
 html.short #end h2{font-size:28px;margin-top:6px}
 html.short #end .lines{margin-top:14px}
 html.short #end .lines div{padding:7px 0}
 html.short #end .tot{margin-top:10px}
 html.short #end .tot b{font-size:32px}
-#end>.stamp{position:absolute;top:calc(var(--st) + 14px);right:22px;transform:rotate(-4deg) scale(.62);transform-origin:top right;margin:0}
+#end>.stamp{position:absolute;top:calc(var(--st) + 30px);right:26px;transform:rotate(-4deg) scale(.8);transform-origin:top right;margin:0}
 #end .cta{position:absolute;left:24px;right:24px;bottom:calc(36px + var(--sb))}
 [hidden]{display:none!important}
 #pz{position:absolute;top:calc(18px + var(--st));left:14px;width:40px;height:40px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);pointer-events:auto;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;gap:4px}
