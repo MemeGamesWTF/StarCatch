@@ -671,13 +671,17 @@ async function makeCard(){try{await document.fonts.ready}catch{}const CW=1080,CH
  ctx=sv;return c}
 let cardBlob=null;
 const SHARE_URL='https://memegames.wtf/game/StarCatch';
-function shareText(){const t=G.caught?(G.perfect?'PERFECT CATCH':'caught the booster'):'lost the booster';return `I ${t==='PERFECT CATCH'?'landed a PERFECT CATCH':t} — ${Math.round(G.score).toLocaleString()} pts${G.rank?` (#${G.rank.rank} ${G.rank.board==='daily'?'today':'all-time'})`:''} in ${NAME} 🚀 Can you catch it? Play free on https://memegames.wtf`}
+function shareText(){const sc=Math.round(G.score).toLocaleString(),rk=G.rank?` · #${G.rank.rank} ${G.rank.board==='daily'?'today':'all-time'}`:'';
+ const h=G.caught?(G.perfect?'🚀 PERFECT CATCH on STARCATCH':'🚀 Caught the booster on STARCATCH'):'💥 Lost the booster on STARCATCH';
+ return `${h}\n\nScore: ${sc}${rk}\n\nCan you catch it?\nPlay free: ${SHARE_URL}`}
 async function openShare(){$('sh').hidden=false;$('shImg').removeAttribute('src');const c=await makeCard();c.toBlob(b=>{cardBlob=b;$('shImg').src=URL.createObjectURL(b);
  const f=new File([b],'starcatch.png',{type:'image/png'});$('shGo').textContent=navigator.canShare&&navigator.canShare({files:[f]})?'Share image':'Save image'},'image/png')}
 $('shGo').onclick=async()=>{if(!cardBlob)return;const f=new File([cardBlob],'starcatch.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText(),url:SHARE_URL})}catch{}}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()})}catch{}}
  else{const a=document.createElement('a');a.href=URL.createObjectURL(cardBlob);a.download='starcatch.png';a.click()}};
-$('shX').onclick=()=>window.open('https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SHARE_URL),'_blank');
+$('shX').onclick=async()=>{const f=cardBlob&&new File([cardBlob],'starcatch.png',{type:'image/png'});
+ if(f&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()});return}catch(e){if(e&&e.name==='AbortError')return}}
+ window.open('https://x.com/intent/post?text='+encodeURIComponent(shareText()),'_blank')};
 $('shC').onclick=()=>{$('sh').hidden=true};
 $('shareBtn').onclick=openShare;$('lbBtn').onclick=()=>showLB('all');$('lbA').onclick=()=>showLB('all');$('lbD').onclick=()=>showLB('daily');$('lbX').onclick=()=>{$('lb').hidden=true};$('pilotBtn').onclick=()=>showWho();
 
