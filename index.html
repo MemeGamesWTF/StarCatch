@@ -232,7 +232,7 @@ html.short #end .tot b{font-size:32px}
 </div>
 <div id="sh" class="ov sheet" hidden>
  <div class="top up"><span class="dim">Share result</span><button class="link" id="shC" style="margin:0;border:none">Close</button></div>
- <div class="body"><img id="shImg" alt="Result card"><button class="btn solid" id="shGo">Share image</button><button class="btn" id="shX">Post on X</button></div>
+ <div class="body"><img id="shImg" alt="Result card"><button class="btn solid" id="shGo">Share image</button><button class="btn" id="shX">Post on X</button><p class="up dim" id="shHint" style="margin-top:12px;text-align:center;font-size:11px;line-height:1.5" hidden>Save the image, then tap Post on X and add it from your gallery</p></div>
 </div>
 <div id="pause" class="ov sheet" hidden style="background:rgba(0,0,0,.88)">
  <div class="top up"><span class="dim">Paused</span></div>
@@ -676,7 +676,7 @@ function shareText(){const sc=Math.round(G.score).toLocaleString(),rk=G.rank?` �
  const h=G.caught?(G.perfect?'🚀 PERFECT CATCH on STARCATCH':'🚀 Caught the booster on STARCATCH'):'💥 Lost the booster on STARCATCH';
  return `${h}\n\nScore: ${sc}${rk}\n\nCan you catch it?\nPlay free: ${SHARE_URL}`}
 async function openShare(){$('sh').hidden=false;$('shImg').removeAttribute('src');const c=await makeCard();c.toBlob(b=>{cardBlob=b;$('shImg').src=URL.createObjectURL(b);
- const f=new File([b],'starcatch.png',{type:'image/png'});$('shGo').textContent=navigator.canShare&&navigator.canShare({files:[f]})?'Share image':'Save image'},'image/png')}
+ const f=new File([b],'starcatch.png',{type:'image/png'});const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));$('shGo').textContent=can?'Share image':'Save image';$('shHint').hidden=can},'image/png')}
 $('shGo').onclick=async()=>{if(!cardBlob)return;const f=new File([cardBlob],'starcatch.png',{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()})}catch{}}
  else{const a=document.createElement('a');a.href=URL.createObjectURL(cardBlob);a.download='starcatch.png';a.click()}};
