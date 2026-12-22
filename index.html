@@ -64,13 +64,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 /* end */
 #end{background:rgba(0,0,0,.72);opacity:0;transition:opacity .5s}
 #end.show{opacity:1}
-#end .box{position:absolute;left:24px;right:24px;top:calc(8% + var(--st))}
+#end .box{position:absolute;left:24px;right:24px;top:calc(var(--st) + 56px)}
 #end h2{font-weight:700;font-size:36px;line-height:1.05;letter-spacing:.03em;margin-top:10px}
 #end .lines{margin-top:30px;border-top:1px solid rgba(255,255,255,.2)}
 #end .lines div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 #end .lines div b{font-weight:400;font-variant-numeric:tabular-nums}
 #end .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}
 #end .tot b{font-weight:300;font-size:40px}
+html.short #end .box{top:calc(var(--st) + 28px)}
+html.short #end h2{font-size:28px;margin-top:6px}
+html.short #end .lines{margin-top:14px}
+html.short #end .lines div{padding:7px 0}
+html.short #end .tot{margin-top:10px}
+html.short #end .tot b{font-size:32px}
+html.short #end .stamp{display:none}
 #end .cta{position:absolute;left:24px;right:24px;bottom:calc(36px + var(--sb))}
 [hidden]{display:none!important}
 #pz{position:absolute;top:calc(18px + var(--st));left:14px;width:40px;height:40px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);pointer-events:auto;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;gap:4px}
@@ -261,10 +268,11 @@ addEventListener('resize',resize);resize();
 
 // When embedded, parts of the game can sit under the host page's toolbars or below the fold.
 // Measure what is really visible and push the top and bottom controls inside it.
+let visH=0;const fitShort=()=>document.documentElement.classList.toggle('short',(visH||innerHeight)<660);addEventListener('resize',fitShort);fitShort();
 if('IntersectionObserver' in window&&self!==top){const th=[];for(let i=0;i<=100;i++)th.push(i/100);
  new IntersectionObserver(es=>{const e=es[es.length-1],b=e.boundingClientRect,r=e.intersectionRect;if(!e.isIntersecting||r.height<=0)return;
   const st=document.documentElement.style,vt=Math.max(0,Math.round(r.top-b.top)),vb=Math.max(0,Math.round(b.bottom-r.bottom));
-  st.setProperty('--vt',(vt?vt+8:0)+'px');st.setProperty('--vb',(vb?vb+8:0)+'px')},{threshold:th}).observe(document.getElementById('app'))}
+  st.setProperty('--vt',(vt?vt+8:0)+'px');st.setProperty('--vb',(vb?vb+8:0)+'px');visH=r.height;fitShort()},{threshold:th}).observe(document.getElementById('app'))}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, rnd=(a,b)=>a+Math.random()*(b-a), lerp=(a,b,t)=>a+(b-a)*t;
 let TOL=18;const VMAX=55, SEP_ALT=14000, CATCH_START=1600, ARM=240, TW_X=34, TW_W=28, TW_H=330, BL=130;
 
